@@ -1,0 +1,20 @@
+# Baseline scores for the mock Capacity Advisor.
+# Keys are looked up as zone:<name> or family:<machine-family>.
+baseline:
+  zones:
+    us-east1-b:
+      obtainability: 0.85
+      uptimeScore: 0.85
+    us-east1-c:
+      obtainability: 0.9
+      uptimeScore: 0.9
+    us-east1-d:
+      obtainability: 0.8
+      uptimeScore: 0.8
+  machineFamilies:
+    c2-standard:
+      obtainability: 0.9
+      uptimeScore: 0.9
+    n2-standard:
+      obtainability: 0.85
+      uptimeScore: 0.8

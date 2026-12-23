@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: provistron-controller
+  labels:
+    app: provistron-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: provistron-controller
+  template:
+    metadata:
+      labels:
+        app: provistron-controller
+    spec:
+      serviceAccountName: provistron
+      containers:
+        - name: controller
+          image: provistron/controller:latest
+          imagePullPolicy: IfNotPresent
+          args:
+            - --capacity-advisor-endpoint=http://mock-advisor:8090
+            - --gcp-project=local-test
+            - --gcp-region=us-east1
+            - --reconcile-interval=10s
+            - --min-obtainability=0.5
+            - --min-uptime-score=0.6
+            - --weight-obtainability=0.5
+            - --weight-uptime=0.5
+            - --hysteresis-cooldown=30s
+            - --enable-ondemand-fallback=true
+            - --breaker-ttl=10m

@@ -1,0 +1,12 @@
+apiVersion: cloud.google.com/v1
+kind: ComputeClass
+metadata:
+  name: spot-optimized
+  annotations:
+    capacity-advisor.io/managed: "true"
+    capacity-advisor.io/candidates: >-
+      [{"name":"spot-c","machineFamily":"c2-standard","machineType":"c2-standard-16","zones":["us-east1-c"],"spot":true},
+       {"name":"spot-b","machineFamily":"c2-standard","machineType":"c2-standard-16","zones":["us-east1-b"],"spot":true},
+       {"name":"ondemand","machineFamily":"c2-standard","machineType":"c2-standard-16","zones":["us-east1-c"],"spot":false}]
+spec:
+  priorities: []

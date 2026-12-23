@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: provistron
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: provistron
+rules:
+  - apiGroups: ["cloud.google.com"]
+    resources: ["computeclasses"]
+    verbs: ["get", "list", "watch", "patch", "update"]
+  - apiGroups: ["cloud.google.com"]
+    resources: ["computeclasses/status"]
+    verbs: ["get", "update", "patch"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch", "get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: provistron
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: provistron
+subjects:
+  - kind: ServiceAccount
+    name: provistron
+    namespace: default

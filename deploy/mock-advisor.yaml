@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-advisor
+  labels:
+    app: mock-advisor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mock-advisor
+  template:
+    metadata:
+      labels:
+        app: mock-advisor
+    spec:
+      containers:
+        - name: mock-advisor
+          image: provistron/mock-advisor:latest
+          imagePullPolicy: IfNotPresent
+          args: ["--addr=:8090", "--config=/config/scenarios/default.yaml"]
+          ports:
+            - containerPort: 8090
+          volumeMounts:
+            - name: scenarios
+              mountPath: /config/scenarios
+      volumes:
+        - name: scenarios
+          configMap:
+            name: advisor-scenarios
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mock-advisor
+  labels:
+    app: mock-advisor
+spec:
+  selector:
+    app: mock-advisor
+  ports:
+    - port: 8090
+      targetPort: 8090
